@@ -125,19 +125,21 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:9
 .share-copy{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border:0;border-radius:999px;background:var(--green);color:var(--cream);font:500 11px 'Poppins',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
 .share-copy svg{width:15px;height:15px}
 .share-copy.ok{background:var(--wine)}
-.share-sub{margin:26px 0 10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.share-sub{margin:6px 0 10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:500}
 .share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .share-opt{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px 10px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:500 12.5px 'Poppins',system-ui,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .share-opt:active{background:rgba(184,147,90,.12)}
 .share-ic{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
 .share-ic svg{width:18px;height:18px}
 .share-opt.wide{grid-column:1/-1}
-.share-msg{min-height:18px;margin-top:14px;font-size:11.5px;color:var(--wine);text-align:center}
+.share-msg{min-height:16px;margin-top:8px;font-size:11.5px;color:var(--wine);text-align:center}
 .share-opt:focus-visible,.share-copy:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (hover:hover){.share-opt:hover{border-color:var(--gold)}.share-copy:hover{opacity:.9}}
 @media (min-width:640px){.share-btn{right:26px}}
 @media (min-width:1100px){.share{width:400px}}
 @media (prefers-reduced-motion:reduce){.share{transition:none}}
+.share-grid{gap:8px}.share-opt{white-space:nowrap;gap:8px;padding:8px;font-size:12px}.share-ic{flex:0 0 30px;height:30px}.share-ic svg{width:16px;height:16px}.share-body{padding-left:16px;padding-right:16px}
+@media (max-width:380px){.share-opt{font-size:11px;gap:6px;padding:6px}.share-ic{flex:0 0 26px;height:26px}.share-ic svg{width:14px;height:14px}.share-body{padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body>
@@ -431,36 +433,28 @@ swipe(shareEl,function(dx){if(dx>0)closeShare();});
 var enc=encodeURIComponent,msgText=SHARE_URL;
 var I={
  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.4.4-.7 1-.5 1.8.5 1.9 2.7 4.3 5 4.9.8.2 1.4-.1 1.8-.5l.3-.8-1.9-.9-.8.7a4.3 4.3 0 0 1-2-2l.7-.8-.9-1.9z"/></svg>',
- ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".9" fill="currentColor" stroke="none"/></svg>',
- x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4l14 16M19 4 5 20"/></svg>',
- fb:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>',
- mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
- sms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
  more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="m8 11 8-4M8 13l8 4"/></svg>'
 };
 var opts=[
- {l:'WhatsApp',c:'#25D366',i:I.wa,h:'https://wa.me/?text='+enc(msgText)},
- {l:'Instagram',c:'#D6249F',i:I.ig,h:'https://www.instagram.com/direct/new/',ig:true},
- {l:'X',c:'#111111',i:I.x,h:'https://twitter.com/intent/tweet?url='+enc(SHARE_URL)},
- {l:'Facebook',c:'#1877F2',i:I.fb,h:'https://www.facebook.com/sharer/sharer.php?u='+enc(SHARE_URL)},
- {l:'Correo',c:'#8c2e38',i:I.mail,h:'mailto:?body='+enc(msgText),same:true},
- {l:'SMS',c:'#4a7c59',i:I.sms,h:'sms:?&body='+enc(msgText),same:true}
+ {l:'WhatsApp',c:'#25D366',i:I.wa,h:'https://wa.me/?text='+enc(msgText)}
 ];
 opts.forEach(function(o){
   var a=document.createElement('a');a.className='share-opt';a.href=o.h;
   if(!o.same){a.target='_blank';a.rel='noopener noreferrer';}
   a.innerHTML='<span class="share-ic" style="background:'+o.c+'">'+o.i+'</span>';
   a.appendChild(document.createTextNode(o.l));
-  if(o.ig)a.addEventListener('click',function(){copyLink('Enlace copiado. Pégalo en Instagram.');});
   shareGrid.appendChild(a);
 });
-if(navigator.share){
-  var m=document.createElement('button');m.type='button';m.className='share-opt wide';
+(function(){
+  var m=document.createElement('button');m.type='button';m.className='share-opt';
   m.innerHTML='<span class="share-ic" style="background:#b8935a">'+I.more+'</span>';
   m.appendChild(document.createTextNode('Más opciones…'));
-  m.addEventListener('click',function(){navigator.share({url:SHARE_URL}).catch(function(){});});
+  m.addEventListener('click',function(){
+    if(navigator.share){navigator.share({url:SHARE_URL}).catch(function(){});}
+    else copyLink('Tu navegador no tiene menú de compartir. Enlace copiado.');
+  });
   shareGrid.appendChild(m);
-}
+})();
 var copyTimer;
 function copied(ok,msg){
   clearTimeout(copyTimer);
