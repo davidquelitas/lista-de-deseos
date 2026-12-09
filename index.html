@@ -837,6 +837,8 @@ try{if(localStorage.getItem(KEY)==='ca')setLang('ca');}catch(e){}
     });
   }
   function show(id,dir){
+    var vis=views.filter(function(v){return !v.hidden;})[0];
+    if((vis?vis.id:null)===(id||null))return;   /* ya está esa vista: sin transición (p. ej. al cerrar el aviso con «atrás») */
     var go=function(){
       fill(id);
       views.forEach(function(v){v.hidden=(v.id!==id);});
@@ -900,7 +902,7 @@ try{if(localStorage.getItem(KEY)==='ca')setLang('ca');}catch(e){}
   var box=document.getElementById('xl'),nameEl=document.getElementById('xl-name'),hostEl=document.getElementById('xl-host'),
       itemEl=document.getElementById('xl-item'),itemT=document.getElementById('xl-item-t'),itemL=document.getElementById('xl-item-l'),
       go=document.getElementById('xl-go'),goT=document.getElementById('xl-go-t'),cancel=document.getElementById('xl-cancel'),title=document.getElementById('xl-title'),
-      last=null;
+      last=null,pushed=false,swallow=false;
   var T={es:{t:'¿Ir a una página externa?',c:'Cancelar',g:'Abrir',i:'Deseo'},ca:{t:'Anar a una pàgina externa?',c:'Cancel·la',g:'Obre',i:'Desig'}};
   function external(a){
     if(!a||!a.href||a.closest('#share')||a.classList.contains('cat-btn')||(a.getAttribute('href')||'').charAt(0)==='#')return false;   /* sin aviso en categorías ni enlaces internos; las opciones de compartir ya son una acción elegida */
@@ -921,17 +923,24 @@ try{if(localStorage.getItem(KEY)==='ca')setLang('ca');}catch(e){}
     hostEl.textContent=u.hostname.replace(/^www\./,'');
     if(h3){itemT.textContent=h3.textContent.trim();itemEl.hidden=false;}else itemEl.hidden=true;
     go.href=a.href;
+    /* el aviso tiene su propia entrada de historial: «atrás» solo lo cierra */
+    if(!pushed){try{var st=history.state||{};history.pushState({v:st.v||null,xl:1},'');pushed=true;}catch(e){pushed=false;}}
     box.classList.add('open');box.setAttribute('aria-hidden','false');
     setTimeout(function(){go.focus({preventScroll:true});},30);
   }
-  function close(){box.classList.remove('open');box.setAttribute('aria-hidden','true');if(last&&last.focus)try{last.focus({preventScroll:true});}catch(e){}}
+  function close(viaBack){box.classList.remove('open');box.setAttribute('aria-hidden','true');if(last&&last.focus)try{last.focus({preventScroll:true});}catch(e){}
+    if(pushed){pushed=false;if(viaBack!==true){swallow=true;try{history.back();}catch(e){swallow=false;}}}}
+  window.addEventListener('popstate',function(e){
+    if(swallow){swallow=false;e.stopImmediatePropagation();return;}
+    if(box.classList.contains('open')){e.stopImmediatePropagation();close(true);}
+  },true);
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!external(a)||a===go)return;
     e.preventDefault();e.stopPropagation();open(a);
   },true);
-  go.addEventListener('click',function(){setTimeout(close,0);});
-  cancel.addEventListener('click',close);
+  go.addEventListener('click',function(){setTimeout(function(){close();},0);});
+  cancel.addEventListener('click',function(){close();});
   box.addEventListener('click',function(e){if(e.target===box)close();});
   document.addEventListener('keydown',function(e){
     if(!box.classList.contains('open'))return;
