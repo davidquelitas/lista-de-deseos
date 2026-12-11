@@ -559,6 +559,14 @@ html[data-theme="dark"] .theme-mini{color:var(--tx)}
 @media (prefers-reduced-motion:reduce){
  #pm-egg,#pm-egg .pm-box{transition:none}
 }
+
+/* Aviso informativo al desplegar la lista */
+.info-box{max-width:380px}
+.info-text{margin-top:16px;font-size:16px;line-height:1.6;color:var(--ink);text-align:center}
+html[data-theme="dark"] .info-text{color:var(--tx)}
+.info-box .xl-btns{justify-content:center}
+.info-sign{margin-top:12px;font-size:16px;text-align:right;color:var(--ink)}
+html[data-theme="dark"] .info-sign{color:var(--tx)}
 </style>
 </head>
 <body>
@@ -1123,7 +1131,7 @@ function goTo(card){
   })();
 }
 
-var LANG='es',CA={"Cambiar a tema oscuro":"Canviar a tema fosc","Cambiar a tema claro":"Canviar a tema clar","Guía de tallas":"Guia de talles","Tallas":"Talles","Pantalón":"Pantalons","Ajustada":"Ajustada","Calzado":"Calçat","CATEGORÍAS":"CATEGORIES","Índice": "Índex", "Índice de deseos": "Índex de desitjos", "Abrir índice": "Obrir l'índex", "Cerrar índice": "Tancar l'índex", "Abrir compartir": "Obrir compartir", "Cerrar": "Tancar", "Ir a la lista": "Ves a la llista", "Compartir la lista": "Comparteix la llista", "Lista de": "Llista de", "deseos": "desitjos", "Tienes para elegir...": "Tens per triar...", "Accede": "Accedeix", "Ropa": "Roba", "Vinilos": "Vinils", "Accesorios para vinilos": "Accessoris per a vinils", "Cuidado personal": "Cura personal", "Libros": "Llibres", "Videojuegos": "Videojocs", "Entradas": "Entrades", "1 deseo": "1 desig", "2 deseos": "2 desitjos", "3 deseos": "3 desitjos", "4 deseos": "4 desitjos", "6 deseos": "6 desitjos", "22 deseos": "22 desitjos","23 deseos": "23 desitjos","Historial de escucha":"Historial d'escolta", "Tres tiendas a elegir": "Tres botigues per triar", "Abono general Riverland": "Abonament general Riverland", "Camiseta blanca supima slim fit": "Samarreta blanca supima slim fit", "Camiseta negra supima slim fit": "Samarreta negra supima slim fit", "Código en la caja": "Codi a la caixa", "Edición 75 Aniversario, color Zoetrope": "Edició 75 Aniversari, color Zoetrope", "Edición color indie exclusive": "Edició color indie exclusiva", "Entrada Concierto La Zowi en Las Ventas 28/02": "Entrada Concert La Zowi a Las Ventas 28/02", "Espuma de limpieza profunda": "Escuma de neteja profunda", "Fundas exteriores para discos de vinilo": "Fundes exteriors per a discos de vinil", "Fundas interiores para discos de vinilo": "Fundes interiors per a discos de vinil", "Incluye revista “Official Vampibimbo”": "Inclou la revista “Official Vampibimbo”", "Por orden de prioridad": "Per ordre de prioritat", "Preventa, envío a partir del 19 de febrero. Regalo para mi cumpleaños": "Preventa, enviament a partir del 19 de febrer. Regal per al meu aniversari", "Reedición": "Reedició", "Reedición de 2023 en vinilo doble burdeos": "Reedició de 2023 en vinil doble granat", "Reedición de 2023 en vinilo doble transparente": "Reedició de 2023 en vinil doble transparent", "Rituals, The Ritual of Ayurveda, cofre de regalo mediano": "Rituals, The Ritual of Ayurveda, cofre de regal mitjà", "Rituals, The Ritual of Ayurveda, jabón de manos": "Rituals, The Ritual of Ayurveda, sabó de mans", "Segarra Botín Ethan C Negro": "Segarra Botí Ethan C Negre", "Single 12\" transparente": "Single 12\" transparent", "Sudadera compacta boxy fit con capucha, gris": "Sudadora compacta boxy fit amb caputxa, grisa", "Vaqueros Bootcut De Tiro Bajo Sky": "Texans Bootcut De Tiro Baix Sky", "Vaqueros flare fit": "Texans flare fit", "Björk, Fossora (burdeos)": "Björk, Fossora (granat)", "Björk, Fossora (transparente)": "Björk, Fossora (transparent)", "Comparte la lista con quien quieras": "Comparteix la llista amb qui vulguis", "Copiar enlace": "Copia l'enllaç", "Compartir en": "Comparteix a", "Más opciones…": "Més opcions…", "¡Copiado!": "Copiat!", "Enlace copiado al portapapeles": "Enllaç copiat al portapapers", "Tu navegador no tiene menú de compartir. Enlace copiado.": "El teu navegador no té menú per compartir. Enllaç copiat.", "No se pudo copiar. Mantén pulsado el enlace para copiarlo.": "No s'ha pogut copiar. Mantén premut l'enllaç per copiar-lo.", "Todos los deseos": "Tots els desitjos", "Volver": "Tornar", "Categorías de regalos": "Categories de regals", "Música": "Música"},CA2ES={};
+var LANG='es',CA={"Entendido":"Entès","Información":"Informació","Esta lista es simplemente una recopilación de ideas y cosas que me gustan o necesito, por si en algún momento surge hacer un detalle y no sabes muy bien por dónde tirar. Sin ninguna obligación ni compromiso: lo más importante siempre es vuestra compañía. ¡Un abrazo y mil gracias!":"Aquesta llista és simplement una recopilació d'idees i coses que m'agraden o necessit, per si en qualque moment cal fer un detall i no saps ben bé per on tirar. Cap obligació ni compromís: lo més important sempre és la vostra companyia. Una abraçada i mil gràcies!","Cambiar a tema oscuro":"Canviar a tema fosc","Cambiar a tema claro":"Canviar a tema clar","Guía de tallas":"Guia de talles","Tallas":"Talles","Pantalón":"Pantalons","Ajustada":"Ajustada","Calzado":"Calçat","CATEGORÍAS":"CATEGORIES","Índice": "Índex", "Índice de deseos": "Índex de desitjos", "Abrir índice": "Obrir l'índex", "Cerrar índice": "Tancar l'índex", "Abrir compartir": "Obrir compartir", "Cerrar": "Tancar", "Ir a la lista": "Ves a la llista", "Compartir la lista": "Comparteix la llista", "Lista de": "Llista de", "deseos": "desitjos", "Tienes para elegir...": "Tens per triar...", "Accede": "Accedeix", "Ropa": "Roba", "Vinilos": "Vinils", "Accesorios para vinilos": "Accessoris per a vinils", "Cuidado personal": "Cura personal", "Libros": "Llibres", "Videojuegos": "Videojocs", "Entradas": "Entrades", "1 deseo": "1 desig", "2 deseos": "2 desitjos", "3 deseos": "3 desitjos", "4 deseos": "4 desitjos", "6 deseos": "6 desitjos", "22 deseos": "22 desitjos","23 deseos": "23 desitjos","Historial de escucha":"Historial d'escolta", "Tres tiendas a elegir": "Tres botigues per triar", "Abono general Riverland": "Abonament general Riverland", "Camiseta blanca supima slim fit": "Samarreta blanca supima slim fit", "Camiseta negra supima slim fit": "Samarreta negra supima slim fit", "Código en la caja": "Codi a la caixa", "Edición 75 Aniversario, color Zoetrope": "Edició 75 Aniversari, color Zoetrope", "Edición color indie exclusive": "Edició color indie exclusiva", "Entrada Concierto La Zowi en Las Ventas 28/02": "Entrada Concert La Zowi a Las Ventas 28/02", "Espuma de limpieza profunda": "Escuma de neteja profunda", "Fundas exteriores para discos de vinilo": "Fundes exteriors per a discos de vinil", "Fundas interiores para discos de vinilo": "Fundes interiors per a discos de vinil", "Incluye revista “Official Vampibimbo”": "Inclou la revista “Official Vampibimbo”", "Por orden de prioridad": "Per ordre de prioritat", "Preventa, envío a partir del 19 de febrero. Regalo para mi cumpleaños": "Preventa, enviament a partir del 19 de febrer. Regal per al meu aniversari", "Reedición": "Reedició", "Reedición de 2023 en vinilo doble burdeos": "Reedició de 2023 en vinil doble granat", "Reedición de 2023 en vinilo doble transparente": "Reedició de 2023 en vinil doble transparent", "Rituals, The Ritual of Ayurveda, cofre de regalo mediano": "Rituals, The Ritual of Ayurveda, cofre de regal mitjà", "Rituals, The Ritual of Ayurveda, jabón de manos": "Rituals, The Ritual of Ayurveda, sabó de mans", "Segarra Botín Ethan C Negro": "Segarra Botí Ethan C Negre", "Single 12\" transparente": "Single 12\" transparent", "Sudadera compacta boxy fit con capucha, gris": "Sudadora compacta boxy fit amb caputxa, grisa", "Vaqueros Bootcut De Tiro Bajo Sky": "Texans Bootcut De Tiro Baix Sky", "Vaqueros flare fit": "Texans flare fit", "Björk, Fossora (burdeos)": "Björk, Fossora (granat)", "Björk, Fossora (transparente)": "Björk, Fossora (transparent)", "Comparte la lista con quien quieras": "Comparteix la llista amb qui vulguis", "Copiar enlace": "Copia l'enllaç", "Compartir en": "Comparteix a", "Más opciones…": "Més opcions…", "¡Copiado!": "Copiat!", "Enlace copiado al portapapeles": "Enllaç copiat al portapapers", "Tu navegador no tiene menú de compartir. Enlace copiado.": "El teu navegador no té menú per compartir. Enllaç copiat.", "No se pudo copiar. Mantén pulsado el enlace para copiarlo.": "No s'ha pogut copiar. Mantén premut l'enllaç per copiar-lo.", "Todos los deseos": "Tots els desitjos", "Volver": "Tornar", "Categorías de regalos": "Categories de regals", "Música": "Música"},CA2ES={};
 Object.keys(CA).forEach(function(k){CA2ES[CA[k]]=k;});
 var TX=new WeakMap(),KEY='deseos-idioma',TITLES={"es": "Lista de deseos de David", "ca": "Llista de desitjos de David"};
 function tr(s){return LANG==='ca'&&CA[s]!==undefined?CA[s]:s;}
@@ -1525,6 +1533,50 @@ window.__PM_DOC="<!DOCTYPE html>\n<html lang=\"es\" data-theme=\"dark\"><head><m
   window.addEventListener('resize',req);
   window.addEventListener('pageshow',req);
   upd();
+})();
+</script>
+<div class="xl" id="info" aria-hidden="true">
+<div class="xl-box info-box" role="dialog" aria-modal="true" aria-label="Información">
+<span class="xl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.5-4.6-7.5-10.1A4.1 4.1 0 0 1 12 7.8a4.1 4.1 0 0 1 7.5 2.3c0 5.5-7.5 10.1-7.5 10.1z"/></svg></span>
+<p class="info-text">Esta lista es simplemente una recopilación de ideas y cosas que me gustan o necesito, por si en algún momento surge hacer un detalle y no sabes muy bien por dónde tirar. Sin ninguna obligación ni compromiso: lo más importante siempre es vuestra compañía. ¡Un abrazo y mil gracias!</p>
+<p class="info-sign">– David</p>
+<div class="xl-btns"><button class="xl-btn xl-go" id="info-close" type="button">Entendido</button></div>
+</div>
+</div>
+<script>
+/* Aviso de información: aparece 0,3 s después de desplegar la lista (solo la primera vez que se entra) */
+(function(){
+  var box=document.getElementById('info'),closeB=document.getElementById('info-close'),shown=false,timer=null,KEY='deseos-info-visto';
+  try{if(localStorage.getItem(KEY)){return;}}catch(e){}
+  if(!box||!closeB)return;
+  function isOpen(){return box.classList.contains('open');}
+  function open(){
+    box.classList.add('open');box.setAttribute('aria-hidden','false');
+    setTimeout(function(){try{closeB.focus({preventScroll:true});}catch(e){}},30);
+  }
+  function close(){box.classList.remove('open');box.setAttribute('aria-hidden','true');}
+  function listVisible(){
+    var sp=document.querySelector('.hero-spacer'),y=Math.max(0,window.pageYOffset||document.documentElement.scrollTop||0);
+    return y>=(sp?sp.offsetHeight:window.innerHeight)-10;
+  }
+  function check(){
+    if(shown||timer||!listVisible())return;
+    timer=setTimeout(function(){
+      timer=null;
+      if(shown)return;
+      if(!listVisible())return;          /* si volvió a la portada antes de 0,3 s, no se muestra */
+      shown=true;open();try{localStorage.setItem(KEY,'1');}catch(e){}
+    },300);
+  }
+  window.addEventListener('scroll',function(){
+    if(timer&&!listVisible()){clearTimeout(timer);timer=null;}
+    check();
+  },{passive:true});
+  window.addEventListener('pageshow',check);
+  check();
+  closeB.addEventListener('click',close);
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){if(isOpen()&&e.key==='Escape'){e.stopPropagation();close();}},true);
 })();
 </script>
 </body>
