@@ -329,7 +329,8 @@ a.cat-tool,a.sz-mini{text-decoration:none}
 body{background:var(--ivory)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70vmax 50vmax at 100% 0%,rgba(140,46,56,.07),transparent 65%),
  radial-gradient(60vmax 50vmax at 0% 100%,rgba(184,147,90,.10),transparent 65%),var(--ivory)}
-main::before,.view{background:transparent}
+main::before{background:var(--ivory);top:-32px}
+.view{background:transparent}
 /* portada */
 .hero{background:radial-gradient(120% 70% at 50% 0%,#8a2b3d 0%,#62162a 52%,#4b101d 100%)}
 .hero::before,.hero::after{content:none}
@@ -447,6 +448,7 @@ section{padding-top:30px}
 html[data-theme="dark"]{--bg:#16100f;--card:rgba(38,28,30,.88);--hair:rgba(255,255,255,.09);--tx:#f3ebe0;--tx2:#bcb1a5;--rose:#e9a1a9;--gold-t:#dcbc7e;--glass-fill:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));--glass-edge:1px solid rgba(255,255,255,.20);--glass-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 34px -12px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.4);--mute:#bcb1a5;--gold-ink:#dcbc7e}
 html[data-theme="dark"]{color-scheme:dark;background:var(--bg)}
 html[data-theme="dark"] body{background:var(--bg);color:var(--tx)}
+html[data-theme="dark"] main::before{background:var(--bg);top:-32px}
 html[data-theme="dark"] body::before{background:radial-gradient(70vmax 50vmax at 100% 0%,rgba(140,46,56,.28),transparent 65%),
  radial-gradient(60vmax 50vmax at 0% 100%,rgba(184,147,90,.14),transparent 65%),var(--bg)}
 /* títulos y textos */
@@ -1385,6 +1387,12 @@ window.__morphFrom=function(overlay,trigger){
     var go=function(){if(d)R.setAttribute('data-theme','dark');else R.removeAttribute('data-theme');sync();};
     if(window.__softSwap)window.__softSwap(go,{dark:d});else go();
   }
+  window.__setTheme=function(d,instant){
+    if(!instant){set(d);return;}
+    try{localStorage.setItem(KEY,d?'dark':'light');}catch(e){}
+    if(d)R.setAttribute('data-theme','dark');else R.removeAttribute('data-theme');
+    sync();
+  };
   [].slice.call(document.querySelectorAll('[data-theme-toggle]')).forEach(function(b){b.addEventListener('click',function(){set(R.getAttribute('data-theme')!=='dark');});});
   sync();
 })();
@@ -1437,7 +1445,7 @@ window.__PM_DOC="<!DOCTYPE html>\n<html lang=\"es\" data-theme=\"dark\"><head><m
   function open(){
     if(ov.classList.contains('on'))return;
     pmLang=pageCa()?'ca':'es';
-    if(pmTheme===null)pmTheme=pageDark()?'dark':'light';
+    pmTheme=pageDark()?'dark':'light';
     labels();
     prevV=(history.state&&history.state.v)||null;
     if(!pmPushed){try{history.pushState(Object.assign({},history.state,{pmEgg:true}),'',location.href);pmPushed=!!(history.state&&history.state.pmEgg);}catch(e){pmPushed=false;}}
@@ -1475,9 +1483,18 @@ window.__PM_DOC="<!DOCTYPE html>\n<html lang=\"es\" data-theme=\"dark\"><head><m
     swap(function(){
       pmTheme=nt;
       labels();
+      if(window.__setTheme)window.__setTheme(nt==='dark',true);   /* sincroniza el tema de la web */
       if(fr){try{fr.contentWindow.postMessage({pmTheme:pmTheme},'*');}catch(e){}}
     },nt==='light');
   });
+
+  /* y si el tema cambia desde la web, el menú PacMan lo sigue */
+  new MutationObserver(function(){
+    var t=pageDark()?'dark':'light';
+    if(t===pmTheme)return;
+    pmTheme=t;labels();
+    if(fr){try{fr.contentWindow.postMessage({pmTheme:t},'*');}catch(e){}}
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   document.addEventListener('click',function(e){
     var t=e.target;if(!t||!t.closest||!t.closest('#c-videojuegos .cat-big'))return;
     var n=Date.now();clicks=(n-last<800)?clicks+1:1;last=n;
@@ -1499,10 +1516,8 @@ window.__PM_DOC="<!DOCTYPE html>\n<html lang=\"es\" data-theme=\"dark\"><head><m
   function upd(){
     tick=false;
     var y=Math.max(0,window.pageYOffset||R.scrollTop||0);
-    var p=Math.min(1,y/Math.max(1,window.innerHeight*.45));
-    h.style.opacity=(1-p).toFixed(3);
-    h.style.transform=p?'translateY('+(-40*p).toFixed(1)+'px)':'';
-    var g=p>=1;
+    /* la portada queda fija y opaca; la lista (opaca) sube y la tapa. Solo se oculta cuando ya está del todo tapada */
+    var sp=document.querySelector('.hero-spacer'),g=y>=(sp?sp.offsetHeight:window.innerHeight)-10;
     if(g!==gone){gone=g;R.classList.toggle('hero-gone',g);}
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(upd);}}
