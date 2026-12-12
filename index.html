@@ -52,10 +52,10 @@ html{-webkit-text-size-adjust:100%;color-scheme:light;overflow-anchor:none;overf
 body{background:var(--cream);color:var(--ink);font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:300;line-height:1.4;-webkit-font-smoothing:antialiased}
 img{display:block}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.hero{position:fixed;top:0;left:0;right:0;z-index:0;background:#6b1a28;color:var(--cream);text-align:center;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(40px + env(safe-area-inset-top,0px)) 0 calc(40px + env(safe-area-inset-bottom,0px));will-change:opacity,transform}
+.hero{position:fixed;top:0;left:0;right:0;z-index:0;background:#6b1a28;color:var(--cream);text-align:center;bottom:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(40px + env(safe-area-inset-top,0px)) 0 calc(40px + env(safe-area-inset-bottom,0px));will-change:opacity,transform}
 .hero-gone .hero{visibility:hidden;pointer-events:none}
 @keyframes heroOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
-.hero-spacer{height:100vh;height:100svh}
+.hero-spacer{height:100vh}
 .scroll-hint{position:absolute;left:50%;bottom:calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 12px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--gold);opacity:.95;transform:translateX(-50%);animation:hint 2.4s ease-in-out infinite}
 .scroll-hint span{font-weight:500;font-size:12px;letter-spacing:.14em;text-indent:.14em;line-height:1.2;color:var(--gold)}
 .scroll-hint svg{display:block;width:44px;height:44px}
@@ -521,12 +521,12 @@ html[data-theme="dark"] .glass-group.row.row>*+*{border-top:0;border-left:1px so
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#1a0309;opacity:0}
 html[data-theme="dark"] .hero::before{opacity:.3}
 /* botón de tema pequeño en la esquina superior izquierda de la lista */
-.theme-mini{position:absolute;top:-8px;left:18px;z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--wine);background:var(--glass-fill);border:var(--glass-edge);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .38s var(--spring),box-shadow .25s ease}
+.theme-mini{position:absolute;top:20px;left:18px;z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--wine);background:var(--glass-fill);border:var(--glass-edge);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .38s var(--spring),box-shadow .25s ease}
 .theme-mini:active{transform:scale(.92);transition-duration:.12s}
 .theme-mini:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 html[data-theme="dark"] .theme-mini{color:var(--tx)}
 @media (min-width:640px){
- .theme-mini{top:-11px;left:36px;width:36px;height:36px}
+ .theme-mini{top:17px;left:36px;width:36px;height:36px}
  .theme-mini svg{width:17px;height:17px}
 }
 /* Easter egg: Pacman (tres toques al mando de Videojuegos) */
@@ -572,7 +572,7 @@ html[data-theme="dark"] .info-sign{color:var(--tx)}
 .all-btn .cat-ic svg{width:18px;height:18px}
 .all-btn .cat-name{font-size:17px}
 .all-btn .cat-sub{margin:0;padding-left:12px;border-left:1px solid var(--gold)}
-main{min-height:100vh;min-height:100svh}
+main{min-height:100svh;display:flow-root}
 .view-all{max-width:480px;margin:0 auto;padding:0 18px 48px}
 @media (min-width:640px){.view-all{max-width:1180px;padding:0 36px 80px}.all-btn .cat-name{font-size:19px}}
 .cats-hint{max-width:560px;margin:6px auto 0;text-align:center;font-family:'Cardo',Georgia,serif;font-style:italic;font-size:14px;color:var(--mute)}
@@ -1652,6 +1652,17 @@ window.__PM_DOC="<!DOCTYPE html>\n<html lang=\"es\" data-theme=\"dark\"><head><m
   closeB.addEventListener('click',close);
   box.addEventListener('click',function(e){if(e.target===box)close();});
   document.addEventListener('keydown',function(e){if(isOpen()&&e.key==='Escape'){e.stopPropagation();close();}},true);
+})();
+</script>
+<script>
+/* El menú mide siempre lo que la pantalla visible: así el final de la página coincide con el final del menú (sin tramo vacío al deslizar) y, con la barra del navegador oculta o visible, el menú nunca asoma bajo la portada */
+(function(){
+  var m=document.querySelector('main');if(!m)return;
+  function fit(){m.style.minHeight=window.innerHeight+'px';}
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',fit);
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',fit);
 })();
 </script>
 </body>
