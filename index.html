@@ -1432,7 +1432,7 @@ try{if(localStorage.getItem(KEY)==='ca')setLang('ca',true);}catch(e){}
       last=null,pushed=false,swallow=false;
   var T={es:{t:'¿Ir a una página externa?',c:'Cancelar',g:'Abrir',i:'Deseo'},ca:{t:'Anar a una pàgina externa?',c:'Cancel·la',g:'Obre',i:'Desig'}};
   function external(a){
-    if(!a||!a.href||a.closest('#share')||a.classList.contains('cat-btn')||(a.getAttribute('href')||'').charAt(0)==='#')return false;   /* sin aviso en categorías ni enlaces internos; las opciones de compartir ya son una acción elegida */
+    if(!a||!a.href||a.closest('#share')||a.closest('#gate')||a.hostname==='abeto.app'||a.classList.contains('cat-btn')||(a.getAttribute('href')||'').charAt(0)==='#')return false;   /* sin aviso en categorías ni enlaces internos; las opciones de compartir ya son una acción elegida */
     try{var u=new URL(a.href);return /^https?:$/.test(u.protocol)&&u.origin!==location.origin;}catch(e){return false;}
   }
   function siteName(a,u){
