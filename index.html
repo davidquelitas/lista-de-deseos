@@ -632,6 +632,17 @@ html.gated .gate{display:grid}
 .gate-tree span{font-size:13.5px;line-height:1.3;font-weight:500}
 @media (hover:hover){.gate-tree:hover{background:rgba(255,255,255,.14)}}
 @media (max-height:560px){.gate-tree{position:static;transform:none;margin:22px auto 0}}
+
+/* popup de compartir centrado */
+.share-ov{position:fixed;inset:0;z-index:41;display:grid;place-items:center;padding:20px;background:rgba(48,22,30,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.share-ov.open{opacity:1;visibility:visible;transition-delay:0s}
+.share-ov .share{position:relative;top:auto;right:auto;bottom:auto;left:auto;width:min(100%,360px);max-height:min(80vh,640px);height:auto;border-radius:24px;transform:scale(.94) translateY(8px);opacity:0;visibility:hidden;transition:transform .38s cubic-bezier(.22,.8,.3,1),opacity .3s ease,visibility 0s linear .38s}
+.share-ov.open .share{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+.share-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--wine);box-shadow:0 6px 16px -6px rgba(64,18,30,.45);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.share-fab svg{width:20px;height:20px}
+.share-fab:active{transform:scale(.94)}
+html[data-theme="dark"] .share-fab{background:rgba(40,29,32,.92);color:var(--rose);border-color:rgba(220,188,126,.55);box-shadow:0 6px 16px -6px rgba(0,0,0,.8)}
+@media (prefers-reduced-motion:reduce){.share-ov,.share-ov .share{transition:none}}
 </style>
 </head>
 <body>
@@ -1013,16 +1024,16 @@ html.gated .gate{display:grid}
 <div class="idx-head"><span class="idx-title">Índice</span><button class="idx-close" type="button" aria-label="Cerrar índice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="idx-body" id="idx-body"></div>
 </nav>
-<aside class="share" id="share" aria-label="Compartir la lista" aria-hidden="true">
+<div class="share-ov" id="share-ov" aria-hidden="true"><aside class="share" id="share" role="dialog" aria-modal="true" aria-label="Compartir">
 <div class="idx-head"><span class="idx-title">Compartir</span><button class="idx-close share-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="share-body">
-<p class="share-lead">Comparte la lista con quien quieras</p>
+<p class="share-lead" id="share-lead">Comparte la lista con quien quieras</p>
 <div class="share-url"><span id="share-url"></span><button class="share-copy" id="share-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><b id="share-copy-t" style="font-weight:500">Copiar enlace</b></button></div>
 <p class="share-msg" id="share-msg" role="status" aria-live="polite"></p>
 <p class="share-sub">Compartir en</p>
 <div class="share-grid" id="share-grid"></div>
 </div>
-</aside>
+</aside></div>
 <script>
 (function(){
 var body=document.body,hero=document.querySelector('.hero'),idx=document.getElementById('idx'),
@@ -1096,33 +1107,25 @@ swipe(idx,function(dx){if(dx<0)closeIdx();});
 
 
 
-/* Compartir la lista */
-var SHARE_URL='https://davidquelitas.github.io/lista-de-deseos/';
-var shareEl=document.getElementById('share'),shareGrid=document.getElementById('share-grid'),
-    shareMsg=document.getElementById('share-msg'),copyBtn=document.getElementById('share-copy'),copyT=document.getElementById('share-copy-t');
-document.getElementById('share-url').textContent=SHARE_URL.replace(/^https?:\/\//,'');
-function openShare(){closeIdx();body.classList.add('share-open');shareEl.setAttribute('aria-hidden','false');}
-function closeShare(){body.classList.remove('share-open');shareEl.setAttribute('aria-hidden','true');}
-document.querySelector('.share-btn').addEventListener('click',openShare);
-document.querySelector('.share-close').addEventListener('click',closeShare);
-swipe(shareEl,function(dx){if(dx>0)closeShare();});
-
+/* Compartir: un popup centrado; la portada comparte la lista y cada categoría su propia dirección */
+var BASE_URL='https://davidquelitas.github.io/lista-de-deseos/';
+var SHARE_URL=BASE_URL;
+var CA_LANG=document.documentElement.lang==='ca';
+var shareOv=document.getElementById('share-ov'),shareEl=document.getElementById('share'),shareGrid=document.getElementById('share-grid'),
+    shareMsg=document.getElementById('share-msg'),copyBtn=document.getElementById('share-copy'),copyT=document.getElementById('share-copy-t'),
+    shareLead=document.getElementById('share-lead');
 var enc=encodeURIComponent,msgText=SHARE_URL;
 var I={
  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.4.4-.7 1-.5 1.8.5 1.9 2.7 4.3 5 4.9.8.2 1.4-.1 1.8-.5l.3-.8-1.9-.9-.8.7a4.3 4.3 0 0 1-2-2l.7-.8-.9-1.9z"/></svg>',
  more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="m8 11 8-4M8 13l8 4"/></svg>'
 };
-var opts=[
- {l:'WhatsApp',c:'#25D366',i:I.wa,h:'https://wa.me/?text='+enc(msgText)}
-];
-opts.forEach(function(o){
-  var a=document.createElement('a');a.className='share-opt';a.href=o.h;
-  if(!o.same){a.target='_blank';a.rel='noopener noreferrer';}
+function buildGrid(){
+  shareGrid.innerHTML='';
+  var o={l:'WhatsApp',c:'#25D366',i:I.wa,h:'https://wa.me/?text='+enc(msgText)};
+  var a=document.createElement('a');a.className='share-opt';a.href=o.h;a.target='_blank';a.rel='noopener noreferrer';
   a.innerHTML='<span class="share-ic" style="background:'+o.c+'">'+o.i+'</span>';
   a.appendChild(document.createTextNode(o.l));
   shareGrid.appendChild(a);
-});
-(function(){
   var m=document.createElement('button');m.type='button';m.className='share-opt';
   m.innerHTML='<span class="share-ic" style="background:#b8935a">'+I.more+'</span>';
   m.appendChild(document.createTextNode('Más opciones…'));
@@ -1131,7 +1134,46 @@ opts.forEach(function(o){
     else copyLink('Tu navegador no tiene menú de compartir. Enlace copiado.');
   });
   shareGrid.appendChild(m);
+}
+function setShare(url,lead){
+  SHARE_URL=url;msgText=url;
+  document.getElementById('share-url').textContent=url.replace(/^https?:\/\//,'');
+  shareLead.textContent=lead;
+  shareMsg.textContent='';
+  buildGrid();
+}
+function openShare(url,lead){
+  closeIdx();
+  setShare(url||BASE_URL,lead||(CA_LANG?'Comparteix la llista amb qui vulguis':'Comparte la lista con quien quieras'));
+  shareOv.classList.add('open');shareOv.setAttribute('aria-hidden','false');
+}
+function closeShare(){shareOv.classList.remove('open');shareOv.setAttribute('aria-hidden','true');}
+document.querySelector('.share-btn').addEventListener('click',function(){openShare();});
+document.querySelector('.share-close').addEventListener('click',closeShare);
+shareOv.addEventListener('click',function(e){if(e.target===shareOv)closeShare();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&shareOv.classList.contains('open')){e.stopPropagation();closeShare();}});
+/* botón de compartir de cada categoría, justo encima del idioma */
+(function(){
+  var icon=document.querySelector('.share-btn svg'),svg=icon?icon.outerHTML:'';
+  [].slice.call(document.querySelectorAll('.view[data-cat] .cat-tool.lang')).forEach(function(lang){
+    var view=lang.closest('.view'),btn=document.createElement('button');
+    btn.type='button';btn.className='share-fab';
+    btn.setAttribute('aria-label',CA_LANG?'Comparteix aquesta categoria':'Compartir esta categoría');
+    btn.innerHTML=svg;
+    var group=lang.parentElement;
+    if(!group.classList.contains('glass-group')){
+      group=document.createElement('div');group.className='glass-group';
+      lang.parentNode.insertBefore(group,lang);group.appendChild(lang);
+    }
+    view.appendChild(btn);
+    btn.addEventListener('click',function(){
+      var h=view.querySelector('.cat-head h1'),name=h?h.textContent.trim():'';
+      var lead=CA_LANG?'Comparteix «'+name+'» amb qui vulguis':'Comparte «'+name+'» con quien quieras';
+      openShare(BASE_URL+'#'+view.id,lead);
+    });
+  });
 })();
+
 var copyTimer;
 function copied(ok,msg){
   clearTimeout(copyTimer);
@@ -1738,6 +1780,18 @@ window.__PM_DOC="<!DOCTYPE html>\n<html lang=\"es\" data-theme=\"dark\"><head><m
   i.addEventListener('change',function(){check(false);});
   i.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();check(true);}});
   i.addEventListener('input',function(){e.textContent='';});
+})();
+</script>
+<script>
+/* Vibración breve al soltar cualquier botón o enlace interactivo (solo donde el dispositivo la soporta, p. ej. Android; iPhone no vibra desde la web) */
+(function(){
+  if(!navigator.vibrate)return;
+  var SEL='a[href],button,[role="button"],input[type="submit"],input[type="button"],label[for],.gate-ic';
+  document.addEventListener('pointerup',function(e){
+    var t=e.target&&e.target.closest?e.target.closest(SEL):null;
+    if(!t||t.disabled||t.getAttribute('aria-disabled')==='true')return;
+    try{navigator.vibrate(10);}catch(x){}
+  },{passive:true});
 })();
 </script>
 </body>
