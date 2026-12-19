@@ -1832,5 +1832,36 @@ window.__PM_DOC="<!DOCTYPE html>\n<html lang=\"es\" data-theme=\"dark\"><head><m
   });
 })();
 </script>
+<script>
+/* Botón «atrás» del móvil: la lista de categorías que se despliega desde la portada tiene su propia entrada de historial; «atrás» la pliega y vuelve a la portada */
+(function(){
+  var body=document.body,sp=document.querySelector('.hero-spacer'),lst=false,backing=false;
+  function z(){return sp?sp.offsetHeight:0;}
+  function push(){
+    var ok=false;
+    try{history.pushState({v:null,lst:1},'');ok=!!(history.state&&history.state.lst);}catch(e){}
+    if(!ok){try{location.hash='lista';ok=location.hash==='#lista';}catch(e){}}   /* plan B si pushState está bloqueado */
+    lst=ok;
+  }
+  window.addEventListener('scroll',function(){
+    if(body.classList.contains('in-view')||backing)return;
+    var y=window.scrollY,h=z();
+    if(!h)return;
+    if(!lst&&y>=h-2)push();
+    else if(lst&&y<=2){   /* ha vuelto a la portada por su cuenta: se retira la entrada */
+      backing=true;lst=false;
+      try{history.back();}catch(e){backing=false;}
+      setTimeout(function(){backing=false;},900);
+    }
+  },{passive:true});
+  window.addEventListener('popstate',function(e){
+    backing=false;
+    var st=e.state;
+    if((st&&st.lst)||location.hash==='#lista'){lst=true;return;}
+    if(st&&st.v)return;   /* una categoría: no se toca */
+    if(lst){lst=false;if(!body.classList.contains('in-view')&&window.scrollY>2)window.scrollTo({top:0,behavior:'smooth'});}
+  });
+})();
+</script>
 </body>
 </html>
