@@ -573,6 +573,8 @@ main{min-height:100svh;display:flow-root}
 .cats-nav .cat-btn{border:1.5px solid rgba(184,147,90,.75);box-shadow:0 4px 0 rgba(140,46,56,.30),0 14px 22px -14px rgba(64,18,30,.35);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
 .cats-nav .cat-btn::after{content:"";position:absolute;top:10px;right:8px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c2e38' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/12px no-repeat;opacity:.55}
 .cats-nav .cat-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(140,46,56,.30),0 4px 10px -6px rgba(64,18,30,.3)}
+.sub-nav{display:block;max-width:none;padding:2px 0 16px}
+@media (min-width:640px){.view-cards .sub-nav{grid-column:1/-1;padding-bottom:6px}.sub-nav .all-btn{max-width:420px;margin:0 auto}}
 .cats-nav .all-btn::after{top:50%;right:12px;margin-top:-9px}
 @media (hover:hover){
  .cats-nav .cat-btn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 6px 0 rgba(140,46,56,.34),0 18px 28px -14px rgba(64,18,30,.4)}
@@ -670,7 +672,6 @@ html[data-theme="dark"] .share-fab{background:rgba(40,29,32,.92);color:var(--ros
 <a class="cat-btn" href="#c-ropa"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5L3 6.5 1.5 11l3 1.5v8h15v-8l3-1.5L21 6.5l-5.5-3Q14.5 6 12 6Q9.5 6 8.5 3.5z"/></svg></span><span class="cat-name">Ropa</span></a>
 <a class="cat-btn" href="#c-vinilos"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2"/></svg></span><span class="cat-name">Vinilos</span><span class="cat-sub">Música</span></a>
 <a class="cat-btn" href="#c-cd"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 7.5a7 7 0 0 1 3-2.5"/></svg></span><span class="cat-name">CD</span><span class="cat-sub">Música</span></a>
-<a class="cat-btn" href="#c-accesorios-para-vinilos"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="13" height="17" rx="1.5"/><circle cx="10.5" cy="12" r="4"/><circle cx="10.5" cy="12" r="1"/><path d="M18.5 3.5l2 2-4 4-2-2z"/></svg></span><span class="cat-name">Accesorios para vinilos</span></a>
 <a class="cat-btn" href="#c-cuidado-personal"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4.3 5.5 7.3 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.8 8.6 7.8 12 3.5z"/><path d="M9.3 14.2a2.8 2.8 0 0 0 2.7 2.6"/></svg></span><span class="cat-name">Cuidado personal</span></a>
 <a class="cat-btn" href="#c-libros"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5z"/><path d="M12 6.5v13.5"/></svg></span><span class="cat-name">Libros</span></a>
 <a class="cat-btn" href="#c-videojuegos"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10.5" rx="5"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="15.5" cy="11" r=".8" fill="currentColor"/><circle cx="17.8" cy="13.3" r=".8" fill="currentColor"/></svg></span><span class="cat-name">Videojuegos</span></a>
@@ -948,6 +949,7 @@ html[data-theme="dark"] .share-fab{background:rgba(40,29,32,.92);color:var(--ros
 <span class="cat-line"></span>
 </header>
 <div class="view-cards">
+<nav class="cats-nav sub-nav" aria-label="Submenú de vinilos"><a class="cat-btn all-btn" href="#c-accesorios-para-vinilos"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="13" height="17" rx="1.5"/><circle cx="10.5" cy="12" r="4"/><circle cx="10.5" cy="12" r="1"/><path d="M18.5 3.5l2 2-4 4-2-2z"/></svg></span><span class="cat-name">Accesorios para vinilos</span><span class="cat-sub">2 deseos</span></a></nav>
 </div>
 </div>
 
@@ -973,6 +975,7 @@ html[data-theme="dark"] .share-fab{background:rgba(40,29,32,.92);color:var(--ros
 <button class="cat-tool theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar a tema oscuro"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button></div>
 <button class="cat-tool lang" data-lang-btn type="button" aria-label="Cambiar idioma a catalán"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg><span data-lang-label>Català</span></button>
 <span class="cat-big"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="13" height="17" rx="1.5"/><circle cx="10.5" cy="12" r="4"/><circle cx="10.5" cy="12" r="1"/><path d="M18.5 3.5l2 2-4 4-2-2z"/></svg></span>
+<p class="cat-eyebrow">Vinilos</p>
 <h1>Accesorios para vinilos</h1>
 <p class="cat-count">2 deseos</p>
 <span class="cat-line"></span>
